@@ -5,7 +5,7 @@
   "mirrorchyan_multiplatform": true,
   "icon": "resource/logo/MATR.ico",
   "custom_title": "MATR v1.1.0-beta.8 | 狐狐小助手",
-  "Github": "https://github.com/NotZoruak/MATR",
+  "Github": "https://github.com/sbakm0114-arch/MATR",
   "controller": [
     {
       "name": "mumu",
@@ -15147,5 +15147,5 @@
       ]
     }
   },
-  "github": "https://github.com/NotZoruak/MATR"
+  "github": "https://github.com/sbakm0114-arch/MATR"
 }
