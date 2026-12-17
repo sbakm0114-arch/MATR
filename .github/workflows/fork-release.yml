@@ -51,7 +51,7 @@ jobs:
         shell: pwsh
         run: |
           $project = "_src/MFAAvalonia.Desktop/MFAAvalonia.Desktop.csproj"
-          $publishDir = "_src/bin/AnyCPU/Release/win-x64/publish"
+          $publishDir = Join-Path $PWD "_src/bin/AnyCPU/Release/win-x64/publish"
           dotnet build _src/SukiUI/SukiUI.csproj -c Release -t:Rebuild
           if ($LASTEXITCODE -ne 0) { throw "SukiUI build failed" }
           dotnet publish $project -c Release -p:Platform=AnyCPU -r win-x64 "-p:PublishDir=$publishDir" --self-contained false
@@ -62,7 +62,7 @@ jobs:
       - name: Pack win-x64 zip
         shell: pwsh
         run: |
-          pwsh tools/pack_win.ps1 -Version "${{ inputs.version }}" -PublishDir "_src/bin/AnyCPU/Release/win-x64/publish"
+          pwsh tools/pack_win.ps1 -Version "${{ inputs.version }}" -PublishDir (Join-Path $PWD "_src/bin/AnyCPU/Release/win-x64/publish")
           if ($LASTEXITCODE -ne 0) { throw "pack_win failed" }
           Get-ChildItem dist
 
