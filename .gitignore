@@ -63,6 +63,7 @@ desktop.ini
 # 文档目录整体忽略
 /docs/*
 !/docs/复用节点清单.md
+!/docs/用户手册.md
 
 # 本地参考仓库（仅供开发时查阅）
 /_reference/
