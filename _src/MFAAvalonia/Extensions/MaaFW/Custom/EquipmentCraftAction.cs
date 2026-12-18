@@ -148,28 +148,21 @@ public sealed class EquipmentCraftAction : IMaaCustomAction
 
             // 逐种材料输入配方
             for (var i = 0; i < 4; i++)
-            {
-                context.ClickWithProgress(MaterialDigitX, MaterialRowY[i]);
-                ActionParamHelper.SleepWithStopCheck(context, 600);
-                foreach (var digit in recipe[i].ToString("D3"))
-                {
-                    var (x, y) = DigitKey(digit - '0');
-                    context.ClickWithProgress(x, y);
-                    ActionParamHelper.SleepWithStopCheck(context, 250);
-                }
-                context.ClickWithProgress(KeypadConfirmX, KeypadConfirmY);
-                ActionParamHelper.SleepWithStopCheck(context, 600);
-            }
+                InputMaterial(context, i, recipe[i]);
 
-            // OCR 复核四种材料数字与配方一致（整行读不到时逐位读三格数字）
+            // OCR 复核四种材料数字与配方一致（整行读不到时逐位读三格数字）。
+            // OCR 偶尔会把 050 读成 5（吞掉 0），复核失败先重输一遍再验；
+            // 重输后仍只差被吞的 0 时按 OCR 误读处理，避免整轮任务白停。
             for (var i = 0; i < 4; i++)
             {
-                var shown = ReadNumber(context, [685, MaterialRowY[i] - 45, 220, 90]);
-                if (shown != recipe[i] && !VerifyDigits(context, MaterialRowY[i], recipe[i]))
-                {
-                    Log(context, $"[刀装制作] {MaterialNames[i]} 输入复核不一致：界面 {(shown.HasValue ? shown.Value.ToString() : "未识别")}，配方 {recipe[i]}，不制作");
-                    return false;
-                }
+                if (VerifyMaterial(context, i, recipe[i], allowZeroDropped: false))
+                    continue;
+                Log(context, $"[刀装制作] {MaterialNames[i]} 复核未通过，重输一遍再验");
+                InputMaterial(context, i, recipe[i]);
+                if (VerifyMaterial(context, i, recipe[i], allowZeroDropped: true))
+                    continue;
+                Log(context, $"[刀装制作] {MaterialNames[i]} 输入复核不一致：配方 {recipe[i]}，不制作");
+                return false;
             }
 
             context.ClickWithProgress(tenPull ? TenPullButtonX : CraftButtonX, CraftButtonY);
@@ -188,6 +181,39 @@ public sealed class EquipmentCraftAction : IMaaCustomAction
             LoggerHelper.Error($"[刀装制作] 失败：{ex.Message}");
             return false;
         }
+    }
+
+    private static void InputMaterial<T>(T context, int index, int value) where T : IMaaContext
+    {
+        context.ClickWithProgress(MaterialDigitX, MaterialRowY[index]);
+        ActionParamHelper.SleepWithStopCheck(context, 600);
+        foreach (var digit in value.ToString("D3"))
+        {
+            var (x, y) = DigitKey(digit - '0');
+            context.ClickWithProgress(x, y);
+            ActionParamHelper.SleepWithStopCheck(context, 250);
+        }
+        context.ClickWithProgress(KeypadConfirmX, KeypadConfirmY);
+        ActionParamHelper.SleepWithStopCheck(context, 600);
+    }
+
+    private static bool VerifyMaterial<T>(T context, int index, int recipe, bool allowZeroDropped)
+        where T : IMaaContext
+    {
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            var shown = ReadNumber(context, [685, MaterialRowY[index] - 45, 220, 90]);
+            if (shown == recipe)
+                return true;
+            if (VerifyDigits(context, MaterialRowY[index], recipe))
+                return true;
+            // OCR 把 050 读成 5：去掉配方中的 0 后与读数一致，视为误读吞 0
+            if (allowZeroDropped && shown.HasValue
+                && shown.Value.ToString() == recipe.ToString("D3").Replace("0", ""))
+                return true;
+            ActionParamHelper.SleepWithStopCheck(context, 400);
+        }
+        return false;
     }
 
     private static (int X, int Y) DigitKey(int digit)
