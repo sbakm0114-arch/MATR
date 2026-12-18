@@ -138,6 +138,13 @@
             </Grid>
         </StackPanel>
 
+        <TextBlock
+            FontSize="13"
+            Foreground="{DynamicResource SukiLowText}"
+            IsVisible="{Binding HasSwordOptionsHint}"
+            Text="{Binding SwordOptionsHint}"
+            TextWrapping="Wrap" />
+
         <!-- 1-6 号位：第一行配置刀剑、宝物与马匹，第二行配置三个刀装槽 -->
         <ItemsControl ItemsSource="{Binding Slots}">
             <ItemsControl.ItemTemplate>
@@ -162,7 +169,7 @@
                                 extensions:ComboBoxExtensions.CanSearch="True"
                                 extensions:ComboBoxExtensions.SearchWatermark="搜索刀剑名"
                                 ItemsSource="{Binding $parent[UserControl].((usersControls:FormationEditorViewModel)DataContext).SwordOptions}"
-                                SelectedItem="{Binding Sword, Mode=TwoWay}" />
+                                SelectedItem="{Binding SelectedSwordOption, Mode=TwoWay}" />
                         </Border>
                         <Border
                             Grid.Column="2"

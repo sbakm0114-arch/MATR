@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MFAAvalonia.Helper;
 using MFAAvalonia.Models;
+using MFAAvalonia.Services;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -44,8 +45,13 @@ public partial class FormationEditorViewModel : ViewModelBase
     /// <summary>1-6 号位编辑行</summary>
     public ObservableCollection<FormationSlotEdit> Slots { get; } = [];
 
-    /// <summary>从剪影模板文件名读取的刀剑名称，用于可搜索下拉框</summary>
-    public string[] SwordOptions { get; } = FormationOptions.LoadSwordOptions();
+    /// <summary>选刀下拉选项：优先只显示所持刀剑，无所持数据时回退全目录</summary>
+    public SwordOptionItem[] SwordOptions { get; }
+
+    /// <summary>无所持数据回退全目录时的界面提示，有所持数据时为空</summary>
+    public string? SwordOptionsHint { get; }
+
+    public bool HasSwordOptionsHint => !string.IsNullOrEmpty(SwordOptionsHint);
 
     private readonly FormationPreset _preset;
 
@@ -63,10 +69,23 @@ public partial class FormationEditorViewModel : ViewModelBase
         _useGameFormationRecordOnly = preset.UseGameFormationRecordOnly;
         _forceRecallExpeditionBeforeUsingRecord = preset.ForceRecallExpeditionBeforeUsingRecord;
         _saveGameFormationRecordOnly = preset.SaveGameFormationRecordOnly && !_useGameFormationRecordOnly;
+        var (options, hasHeldData) = FormationOptions.LoadSwordOptionItems();
+        SwordOptionsHint = hasHeldData
+            ? null
+            : "未检测到所持刀剑数据，显示全部刀剑；同步一次本丸数据后只显示持有";
         preset.EnsureSlots();
+        // 存量预设里的刀名不在选项中时补一条，避免打开编辑器就丢选择
+        var optionList = options.ToList();
+        foreach (var slot in preset.Slots)
+        {
+            var name = slot.Sword.Trim();
+            if (name.Length > 0 && optionList.All(item => item.Name != name))
+                optionList.Add(new SwordOptionItem(name, name));
+        }
+        SwordOptions = optionList.ToArray();
         for (var i = 0; i < 6; i++)
         {
-            Slots.Add(new FormationSlotEdit(i + 1, preset.Slots[i]));
+            Slots.Add(new FormationSlotEdit(i + 1, preset.Slots[i], SwordOptions));
         }
     }
 
@@ -117,6 +136,14 @@ public partial class FormationSlotEdit : ObservableObject
     public int Position { get; }
 
     [ObservableProperty] private string _sword;
+
+    [ObservableProperty] private SwordOptionItem? _selectedSwordOption;
+
+    partial void OnSelectedSwordOptionChanged(SwordOptionItem? value)
+    {
+        if (value != null)
+            Sword = value.Name;
+    }
     [ObservableProperty] private string _treasure;
     [ObservableProperty] private string _horse;
     [ObservableProperty] private string _equip1;
@@ -138,10 +165,11 @@ public partial class FormationSlotEdit : ObservableObject
         FormationOptions.ToInternalEquipName(Equip2),
         FormationOptions.ToInternalEquipName(Equip3));
 
-    public FormationSlotEdit(int position, FormationSlot slot)
+    public FormationSlotEdit(int position, FormationSlot slot, IReadOnlyList<SwordOptionItem>? swordOptions = null)
     {
         Position = position;
         _sword = slot.Sword;
+        _selectedSwordOption = swordOptions?.FirstOrDefault(item => item.Name == slot.Sword.Trim());
         _treasure = string.IsNullOrEmpty(slot.Treasure) ? "无" : slot.Treasure;
         _horse = slot.Horse;
         var equips = FormationOptions.ParseEquipSlots(slot.Equip);
@@ -219,6 +247,56 @@ public static class FormationOptions
             ? ""
             : EquipNameMap.TryGetValue(displayName, out var internalName) ? internalName : displayName;
 
+    /// <summary>
+    /// 选刀选项：优先读本丸快照的所持刀剑（同名合并标注），
+    /// 无快照或快照无完整刀池时回退全目录。返回是否用了所持数据。
+    /// </summary>
+    public static (SwordOptionItem[] Items, bool HasHeldData) LoadSwordOptionItems()
+    {
+        try
+        {
+            var saved = new GameOverviewDataStore(AppPaths.ConfigDirectory, HonmaruProfileService.SelectedId)
+                .LoadLatest();
+            if (saved != null)
+            {
+                var rows = HeldSwordTableData.Build(saved.Snapshot, HeldSwordTableData.LoadCatalog());
+                if (rows.Count > 0)
+                    return (BuildHeldSwordOptions(rows), true);
+            }
+        }
+        catch (Exception ex)
+        {
+            LoggerHelper.Warning($"[自定编队] 读取所持刀剑数据失败，选刀列表回退全目录：{ex.Message}");
+        }
+        return (LoadSwordOptions().Select(name => new SwordOptionItem(name, name)).ToArray(), false);
+    }
+
+    /// <summary>所持刀剑按刀名去重：标注最高等级、持有把数与最高等级那把所在部队。</summary>
+    public static SwordOptionItem[] BuildHeldSwordOptions(IEnumerable<HeldSwordRow> rows)
+    {
+        return rows
+            .Select(row => (Row: row, Name: StripKiwameSuffix(row.Name), Level: row.Number("level")))
+            .Where(item => item.Name.Length > 0 && !item.Name.StartsWith("刀剑 ID：", StringComparison.Ordinal))
+            .GroupBy(item => item.Name, StringComparer.Ordinal)
+            .Select(group =>
+            {
+                var best = group.OrderByDescending(item => item.Level ?? -1).First();
+                var parts = new List<string> { group.Key };
+                if (best.Level.HasValue)
+                    parts.Add(best.Row.IsKiwame ? $"Lv{best.Level}·极" : $"Lv{best.Level}");
+                if (group.Count() > 1)
+                    parts.Add($"持有{group.Count()}把");
+                if (!string.IsNullOrEmpty(best.Row.TeamFilter) && best.Row.TeamFilter != "未编队")
+                    parts.Add(best.Row.TeamFilter);
+                return new SwordOptionItem(group.Key, string.Join(" · ", parts));
+            })
+            .OrderBy(item => item.Name, StringComparer.CurrentCulture)
+            .ToArray();
+    }
+
+    private static string StripKiwameSuffix(string name)
+        => name.EndsWith("·极", StringComparison.Ordinal) ? name[..^2] : name;
+
     /// <summary>从刀帐目录读取并排序全部刀剑名称</summary>
     public static string[] LoadSwordOptions()
     {
@@ -235,4 +313,10 @@ public static class FormationOptions
     }
 
     private sealed record SwordBookCatalogItem(string Number, string Type, string Name, bool TypeOnly = false);
+}
+
+/// <summary>选刀下拉选项：Name 为存入预设的纯刀名，Display 为带标注的显示文本</summary>
+public sealed record SwordOptionItem(string Name, string Display)
+{
+    public override string ToString() => Display;
 }
