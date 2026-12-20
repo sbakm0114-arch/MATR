@@ -1,5 +1,6 @@
 ﻿param(
-[string]$Version = "v1.0.1",
+    [Parameter(Mandatory = $true)]
+    [string]$Version,
     [string]$PublishDir = ""
 )
 
@@ -19,12 +20,8 @@ $SourceDir = if ([string]::IsNullOrWhiteSpace($PublishDir)) {
 }
 $CpuPatchRuntime = Join-Path $Root 'runtimes\patches\win-x64\native'
 $LegacyCpuPatchRuntime = Join-Path $Root 'runtimes\win-x64\native'
-$ExpectedCpuPatchHashes = [ordered]@{
-    'MaaFramework.dll' = '06E7A49B431EC55375D8552200E943750C328703198DDFE03AD731BE57547653'
-    'fastdeploy_ppocr_maa.dll' = '671FEAEEAA4D8F34719B8E75F279C810CC80C0DB37F100778975F75D12C2F192'
-    'onnxruntime_maa.dll' = '29C654B2B6BA9EED0FC5FC94DD43407B2128A01CA02A8D32AB7AA6EFDFFC03E1'
-    'opencv_world4_maa.dll' = '34524A1B28B343E16B8016F44C52046358576BE0E84C393D17DE1146502DF555'
-}
+$ExpectedCpuPatchHashes = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'patches/win-x64.json') -Raw | ConvertFrom-Json -AsHashtable).files
+if ($ExpectedCpuPatchHashes.Count -ne 4) { throw '补丁清单必须包含四个运行库。' }
 foreach ($name in $ExpectedCpuPatchHashes.Keys) {
     $path = Join-Path $CpuPatchRuntime $name
     $actualHash = if (Test-Path -LiteralPath $path -PathType Leaf) {
@@ -98,9 +95,8 @@ if ($SourceRuntimeConfig['runtimeOptions']['configProperties']['NetBeautyLibsDir
     throw '发布加载器仍有旧的依赖搜索配置，请从当前源码重新发布。'
 }
 
-# Clean old temp dir and zip
+# 清理旧暂存目录
 if (Test-Path $TempBase) { Remove-Item -Recurse -Force $TempBase }
-if (Test-Path $ZipFile) { Remove-Item -Force $ZipFile }
 
 # Create temp dirs
 New-Item -ItemType Directory -Force -Path "$TempDir\assets" | Out-Null
@@ -121,13 +117,8 @@ Copy-Item "$SourceDir\libloader.dll" $TempDir
 Copy-Item "$Root\DependencySetup_*.bat" $TempDir
 Copy-Item "$Root\README.md" $TempDir
 Copy-Item "$Root\LICENSE" $TempDir
-Copy-Item "$Root\assets\interface.json" "$TempDir\assets\interface.json"
-# 包内版本号盖成打包版本，避免装完仍显示仓库里的旧版本、更新检查反复提示
-$InterfacePath = "$TempDir\assets\interface.json"
-$InterfaceText = Get-Content -LiteralPath $InterfacePath -Raw
-$InterfaceText = [regex]::Replace($InterfaceText, '"version"\s*:\s*"[^"]*"', "`"version`": `"$Version`"", 1)
-$InterfaceText = [regex]::Replace($InterfaceText, '("custom_title"\s*:\s*"MATR )v[^ |"]+', "`${1}$Version", 1)
-Set-Content -LiteralPath $InterfacePath -Value $InterfaceText -Encoding utf8 -NoNewline
+python (Join-Path $PSScriptRoot 'release_version.py') $Version (Join-Path $TempDir 'assets/interface.json')
+if ($LASTEXITCODE -ne 0) { throw 'Windows 资源接口生成失败。' }
 Copy-Item "$SourceDir\runtimes" -Recurse -Destination "$TempDir\runtimes"
 $PackageNative = Join-Path $TempDir 'runtimes\win-x64\native'
 foreach ($name in $ExpectedCpuPatchHashes.Keys) {
@@ -228,6 +219,8 @@ if (Test-Path -LiteralPath $AnnouncementDir) {
 
 # Package (compress temp dir contents directly, no wrapper folder)
 Compress-Archive -Path "$TempDir\*" -DestinationPath $ZipFile -Force
+python (Join-Path $PSScriptRoot 'verify_release.py') $Version --platform $Platform
+if ($LASTEXITCODE -ne 0) { throw 'Windows 成品校验失败。' }
 
 # Cleanup
 Remove-Item -LiteralPath $TempBase -Recurse -Force

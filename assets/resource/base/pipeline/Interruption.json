@@ -108,6 +108,25 @@
       }
     }
   },
+  "IsFormationSelect": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "roi": [570, 1, 139, 45],
+        "template": "Common/阵形选择.png",
+        "green_mask": true,
+        "threshold": [0.97]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [212, 234, 1, 1]
+      }
+    },
+    "repeat": 2,
+    "repeat_delay": 500
+  },
   "IsBattleResult_Exp": {
     "recognition": {
       "type": "OCR",
@@ -263,7 +282,7 @@
       }
     },
     "pre_wait_freezes": {
-      "time": 200,
+      "time": 500,
       "target": [50, 445, 1171, 157]
     },
     "action": {
@@ -404,6 +423,39 @@
       }
     }
   },
+  "BackFromSwordSelect": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "roi": [530, 6, 224, 45],
+        "expected": "刀剑男士选择"
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [137, 11, 31, 30]
+      }
+    },
+    "next": ["VerifyTeamSelectAfterSwordBack"],
+    "focus": {
+      "Node.Action.Succeeded": {
+        "content": "检测到刀剑男士选择，已点击返回",
+        "display": "file"
+      }
+    }
+  },
+  "VerifyTeamSelectAfterSwordBack": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "roi": [561, 1, 160, 49],
+        "expected": "部队选择"
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 0
+  },
   "IsTrainingApplication": {
     "recognition": {
       "type": "TemplateMatch",
@@ -411,7 +463,7 @@
         "roi": [1125, 577, 33, 26],
         "template": "Common/资源点.png",
         "green_mask": true,
-        "threshold": [0.8]
+        "threshold": [0.9]
       }
     },
     "next": ["CheckTrainingApplicationWithoutReward", "TrainingApplicationDone"]

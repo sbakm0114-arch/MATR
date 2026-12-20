@@ -1,10 +1,10 @@
 {
   "name": "MATR",
-  "version": "v1.1.0-beta.8",
+  "version": "v1.1.0-beta.9",
   "mirrorchyan_rid": "MATR",
   "mirrorchyan_multiplatform": true,
   "icon": "resource/logo/MATR.ico",
-  "custom_title": "MATR v1.1.0-beta.8 | 狐狐小助手",
+  "custom_title": "MATR v1.1.0-beta.9 | 狐狐小助手",
   "Github": "https://github.com/sbakm0114-arch/MATR",
   "controller": [
     {
@@ -709,7 +709,14 @@
       "default_check": false,
       "repeatable": true,
       "repeat_count": 1,
-      "option": ["FB_选择部队", "FB_部队记录槽", "FB_重伤处理", "FB_最大滑动次数", "FB_刀剑筛选"],
+      "option": [
+        "FB_选择部队",
+        "FB_选择阵形",
+        "FB_部队记录槽",
+        "FB_重伤处理",
+        "FB_最大滑动次数",
+        "FB_刀剑筛选"
+      ],
       "label": "刷花回气",
       "description": "按自选刀种与状态筛选后，固定按樱吹雪升序选择最上方已上锁且可选的刀剑，为其装备刀装后单骑出阵1-1刷花。每次出阵前检查当前刀剑的疲劳值，不足100时继续让同一把刀出阵，达到100后卸装并完成一圈，下一圈再选择下一把刀。重复次数即刷满至100的刃数，未找到可选的上锁刀剑或全部符合条件的刀剑疲劳值均已达到100时提前结束本次刷花。",
       "group": ["常规"]
@@ -1883,6 +1890,49 @@
             "S_ClickEra": {
               "target": [246, 389, 1, 1]
             },
+            "S_Boss_E2_R1": {"enabled": false},
+            "S_Boss_E2_R2_1": {"enabled": false},
+            "S_Boss_E2_R2_2": {"enabled": false},
+            "S_Boss_E2_R3_1": {"enabled": false},
+            "S_Boss_E2_R3_2": {"enabled": false},
+            "S_Boss_E2_R3_3": {"enabled": false},
+            "S_Boss_E2_R4": {"enabled": false},
+            "S_Boss_E3_R1": {"enabled": false},
+            "S_Boss_E3_R2": {"enabled": false},
+            "S_Boss_E3_R3": {"enabled": false},
+            "S_Boss_E3_R4": {"enabled": false},
+            "S_Boss_E4_R1": {"enabled": false},
+            "S_Boss_E4_R2": {"enabled": false},
+            "S_Boss_E4_R3": {"enabled": false},
+            "S_Boss_E4_R4": {"enabled": false},
+            "S_Boss_E5_R1": {"enabled": false},
+            "S_Boss_E5_R2": {"enabled": false},
+            "S_Boss_E5_R3": {"enabled": false},
+            "S_Boss_E5_R3_2": {"enabled": false},
+            "S_Boss_E5_R4_1": {"enabled": false},
+            "S_Boss_E5_R4_2": {"enabled": false},
+            "S_Boss_E6_R1": {"enabled": false},
+            "S_Boss_E6_R1_2": {"enabled": false},
+            "S_Boss_E6_R2": {"enabled": false},
+            "S_Boss_E6_R3": {"enabled": false},
+            "S_Boss_E6_R4": {"enabled": false},
+            "S_Boss_E7_R1": {"enabled": false},
+            "S_Boss_E7_R2_1": {"enabled": false},
+            "S_Boss_E7_R2_2": {"enabled": false},
+            "S_Boss_E7_R3_1": {"enabled": false},
+            "S_Boss_E7_R3_2": {"enabled": false},
+            "S_Boss_E7_R4": {"enabled": false},
+            "S_Boss_E8_R1": {"enabled": false},
+            "S_Boss_E8_R2": {"enabled": false},
+            "S_Boss_E8_R3": {"enabled": false},
+            "S_Boss_E8_R4": {"enabled": false},
+            "S_MidRetreat_E4_R1_1": {"enabled": false},
+            "S_MidRetreat_E4_R1_2": {"enabled": false},
+            "S_MidRetreat_E6_R1": {"enabled": false},
+            "S_MidRetreat_E8_R1": {"enabled": false},
+            "S_MidRetreat_E8_R2": {"enabled": false},
+            "S_MidRetreat_E8_R3": {"enabled": false},
+            "S_MidRetreat_E8_R4": {"enabled": false},
             "S_VerifyEra": {
               "recognition": {
                 "type": "OCR",
@@ -1901,6 +1951,42 @@
             "S_ClickEra": {
               "target": [345, 516, 1, 1]
             },
+            "S_Boss_E3_R1": {"enabled": false},
+            "S_Boss_E3_R2": {"enabled": false},
+            "S_Boss_E3_R3": {"enabled": false},
+            "S_Boss_E3_R4": {"enabled": false},
+            "S_Boss_E4_R1": {"enabled": false},
+            "S_Boss_E4_R2": {"enabled": false},
+            "S_Boss_E4_R3": {"enabled": false},
+            "S_Boss_E4_R4": {"enabled": false},
+            "S_Boss_E5_R1": {"enabled": false},
+            "S_Boss_E5_R2": {"enabled": false},
+            "S_Boss_E5_R3": {"enabled": false},
+            "S_Boss_E5_R3_2": {"enabled": false},
+            "S_Boss_E5_R4_1": {"enabled": false},
+            "S_Boss_E5_R4_2": {"enabled": false},
+            "S_Boss_E6_R1": {"enabled": false},
+            "S_Boss_E6_R1_2": {"enabled": false},
+            "S_Boss_E6_R2": {"enabled": false},
+            "S_Boss_E6_R3": {"enabled": false},
+            "S_Boss_E6_R4": {"enabled": false},
+            "S_Boss_E7_R1": {"enabled": false},
+            "S_Boss_E7_R2_1": {"enabled": false},
+            "S_Boss_E7_R2_2": {"enabled": false},
+            "S_Boss_E7_R3_1": {"enabled": false},
+            "S_Boss_E7_R3_2": {"enabled": false},
+            "S_Boss_E7_R4": {"enabled": false},
+            "S_Boss_E8_R1": {"enabled": false},
+            "S_Boss_E8_R2": {"enabled": false},
+            "S_Boss_E8_R3": {"enabled": false},
+            "S_Boss_E8_R4": {"enabled": false},
+            "S_MidRetreat_E4_R1_1": {"enabled": false},
+            "S_MidRetreat_E4_R1_2": {"enabled": false},
+            "S_MidRetreat_E6_R1": {"enabled": false},
+            "S_MidRetreat_E8_R1": {"enabled": false},
+            "S_MidRetreat_E8_R2": {"enabled": false},
+            "S_MidRetreat_E8_R3": {"enabled": false},
+            "S_MidRetreat_E8_R4": {"enabled": false},
             "S_VerifyEra": {
               "recognition": {
                 "type": "OCR",
@@ -1919,6 +2005,45 @@
             "S_ClickEra": {
               "target": [447, 379, 1, 1]
             },
+            "S_Boss_E2_R1": {"enabled": false},
+            "S_Boss_E2_R2_1": {"enabled": false},
+            "S_Boss_E2_R2_2": {"enabled": false},
+            "S_Boss_E2_R3_1": {"enabled": false},
+            "S_Boss_E2_R3_2": {"enabled": false},
+            "S_Boss_E2_R3_3": {"enabled": false},
+            "S_Boss_E2_R4": {"enabled": false},
+            "S_Boss_E4_R1": {"enabled": false},
+            "S_Boss_E4_R2": {"enabled": false},
+            "S_Boss_E4_R3": {"enabled": false},
+            "S_Boss_E4_R4": {"enabled": false},
+            "S_Boss_E5_R1": {"enabled": false},
+            "S_Boss_E5_R2": {"enabled": false},
+            "S_Boss_E5_R3": {"enabled": false},
+            "S_Boss_E5_R3_2": {"enabled": false},
+            "S_Boss_E5_R4_1": {"enabled": false},
+            "S_Boss_E5_R4_2": {"enabled": false},
+            "S_Boss_E6_R1": {"enabled": false},
+            "S_Boss_E6_R1_2": {"enabled": false},
+            "S_Boss_E6_R2": {"enabled": false},
+            "S_Boss_E6_R3": {"enabled": false},
+            "S_Boss_E6_R4": {"enabled": false},
+            "S_Boss_E7_R1": {"enabled": false},
+            "S_Boss_E7_R2_1": {"enabled": false},
+            "S_Boss_E7_R2_2": {"enabled": false},
+            "S_Boss_E7_R3_1": {"enabled": false},
+            "S_Boss_E7_R3_2": {"enabled": false},
+            "S_Boss_E7_R4": {"enabled": false},
+            "S_Boss_E8_R1": {"enabled": false},
+            "S_Boss_E8_R2": {"enabled": false},
+            "S_Boss_E8_R3": {"enabled": false},
+            "S_Boss_E8_R4": {"enabled": false},
+            "S_MidRetreat_E4_R1_1": {"enabled": false},
+            "S_MidRetreat_E4_R1_2": {"enabled": false},
+            "S_MidRetreat_E6_R1": {"enabled": false},
+            "S_MidRetreat_E8_R1": {"enabled": false},
+            "S_MidRetreat_E8_R2": {"enabled": false},
+            "S_MidRetreat_E8_R3": {"enabled": false},
+            "S_MidRetreat_E8_R4": {"enabled": false},
             "S_VerifyEra": {
               "recognition": {
                 "type": "OCR",
@@ -1937,6 +2062,43 @@
             "S_ClickEra": {
               "target": [546, 511, 3, 1]
             },
+            "S_Boss_E2_R1": {"enabled": false},
+            "S_Boss_E2_R2_1": {"enabled": false},
+            "S_Boss_E2_R2_2": {"enabled": false},
+            "S_Boss_E2_R3_1": {"enabled": false},
+            "S_Boss_E2_R3_2": {"enabled": false},
+            "S_Boss_E2_R3_3": {"enabled": false},
+            "S_Boss_E2_R4": {"enabled": false},
+            "S_Boss_E3_R1": {"enabled": false},
+            "S_Boss_E3_R2": {"enabled": false},
+            "S_Boss_E3_R3": {"enabled": false},
+            "S_Boss_E3_R4": {"enabled": false},
+            "S_Boss_E5_R1": {"enabled": false},
+            "S_Boss_E5_R2": {"enabled": false},
+            "S_Boss_E5_R3": {"enabled": false},
+            "S_Boss_E5_R3_2": {"enabled": false},
+            "S_Boss_E5_R4_1": {"enabled": false},
+            "S_Boss_E5_R4_2": {"enabled": false},
+            "S_Boss_E6_R1": {"enabled": false},
+            "S_Boss_E6_R1_2": {"enabled": false},
+            "S_Boss_E6_R2": {"enabled": false},
+            "S_Boss_E6_R3": {"enabled": false},
+            "S_Boss_E6_R4": {"enabled": false},
+            "S_Boss_E7_R1": {"enabled": false},
+            "S_Boss_E7_R2_1": {"enabled": false},
+            "S_Boss_E7_R2_2": {"enabled": false},
+            "S_Boss_E7_R3_1": {"enabled": false},
+            "S_Boss_E7_R3_2": {"enabled": false},
+            "S_Boss_E7_R4": {"enabled": false},
+            "S_Boss_E8_R1": {"enabled": false},
+            "S_Boss_E8_R2": {"enabled": false},
+            "S_Boss_E8_R3": {"enabled": false},
+            "S_Boss_E8_R4": {"enabled": false},
+            "S_MidRetreat_E6_R1": {"enabled": false},
+            "S_MidRetreat_E8_R1": {"enabled": false},
+            "S_MidRetreat_E8_R2": {"enabled": false},
+            "S_MidRetreat_E8_R3": {"enabled": false},
+            "S_MidRetreat_E8_R4": {"enabled": false},
             "S_VerifyEra": {
               "recognition": {
                 "type": "OCR",
@@ -1955,6 +2117,43 @@
             "S_ClickEra": {
               "target": [644, 375, 1, 1]
             },
+            "S_Boss_E2_R1": {"enabled": false},
+            "S_Boss_E2_R2_1": {"enabled": false},
+            "S_Boss_E2_R2_2": {"enabled": false},
+            "S_Boss_E2_R3_1": {"enabled": false},
+            "S_Boss_E2_R3_2": {"enabled": false},
+            "S_Boss_E2_R3_3": {"enabled": false},
+            "S_Boss_E2_R4": {"enabled": false},
+            "S_Boss_E3_R1": {"enabled": false},
+            "S_Boss_E3_R2": {"enabled": false},
+            "S_Boss_E3_R3": {"enabled": false},
+            "S_Boss_E3_R4": {"enabled": false},
+            "S_Boss_E4_R1": {"enabled": false},
+            "S_Boss_E4_R2": {"enabled": false},
+            "S_Boss_E4_R3": {"enabled": false},
+            "S_Boss_E4_R4": {"enabled": false},
+            "S_Boss_E6_R1": {"enabled": false},
+            "S_Boss_E6_R1_2": {"enabled": false},
+            "S_Boss_E6_R2": {"enabled": false},
+            "S_Boss_E6_R3": {"enabled": false},
+            "S_Boss_E6_R4": {"enabled": false},
+            "S_Boss_E7_R1": {"enabled": false},
+            "S_Boss_E7_R2_1": {"enabled": false},
+            "S_Boss_E7_R2_2": {"enabled": false},
+            "S_Boss_E7_R3_1": {"enabled": false},
+            "S_Boss_E7_R3_2": {"enabled": false},
+            "S_Boss_E7_R4": {"enabled": false},
+            "S_Boss_E8_R1": {"enabled": false},
+            "S_Boss_E8_R2": {"enabled": false},
+            "S_Boss_E8_R3": {"enabled": false},
+            "S_Boss_E8_R4": {"enabled": false},
+            "S_MidRetreat_E4_R1_1": {"enabled": false},
+            "S_MidRetreat_E4_R1_2": {"enabled": false},
+            "S_MidRetreat_E6_R1": {"enabled": false},
+            "S_MidRetreat_E8_R1": {"enabled": false},
+            "S_MidRetreat_E8_R2": {"enabled": false},
+            "S_MidRetreat_E8_R3": {"enabled": false},
+            "S_MidRetreat_E8_R4": {"enabled": false},
             "S_VerifyEra": {
               "recognition": {
                 "type": "OCR",
@@ -1973,6 +2172,43 @@
             "S_ClickEra": {
               "target": [750, 508, 1, 1]
             },
+            "S_Boss_E2_R1": {"enabled": false},
+            "S_Boss_E2_R2_1": {"enabled": false},
+            "S_Boss_E2_R2_2": {"enabled": false},
+            "S_Boss_E2_R3_1": {"enabled": false},
+            "S_Boss_E2_R3_2": {"enabled": false},
+            "S_Boss_E2_R3_3": {"enabled": false},
+            "S_Boss_E2_R4": {"enabled": false},
+            "S_Boss_E3_R1": {"enabled": false},
+            "S_Boss_E3_R2": {"enabled": false},
+            "S_Boss_E3_R3": {"enabled": false},
+            "S_Boss_E3_R4": {"enabled": false},
+            "S_Boss_E4_R1": {"enabled": false},
+            "S_Boss_E4_R2": {"enabled": false},
+            "S_Boss_E4_R3": {"enabled": false},
+            "S_Boss_E4_R4": {"enabled": false},
+            "S_Boss_E5_R1": {"enabled": false},
+            "S_Boss_E5_R2": {"enabled": false},
+            "S_Boss_E5_R3": {"enabled": false},
+            "S_Boss_E5_R3_2": {"enabled": false},
+            "S_Boss_E5_R4_1": {"enabled": false},
+            "S_Boss_E5_R4_2": {"enabled": false},
+            "S_Boss_E7_R1": {"enabled": false},
+            "S_Boss_E7_R2_1": {"enabled": false},
+            "S_Boss_E7_R2_2": {"enabled": false},
+            "S_Boss_E7_R3_1": {"enabled": false},
+            "S_Boss_E7_R3_2": {"enabled": false},
+            "S_Boss_E7_R4": {"enabled": false},
+            "S_Boss_E8_R1": {"enabled": false},
+            "S_Boss_E8_R2": {"enabled": false},
+            "S_Boss_E8_R3": {"enabled": false},
+            "S_Boss_E8_R4": {"enabled": false},
+            "S_MidRetreat_E4_R1_1": {"enabled": false},
+            "S_MidRetreat_E4_R1_2": {"enabled": false},
+            "S_MidRetreat_E8_R1": {"enabled": false},
+            "S_MidRetreat_E8_R2": {"enabled": false},
+            "S_MidRetreat_E8_R3": {"enabled": false},
+            "S_MidRetreat_E8_R4": {"enabled": false},
             "S_VerifyEra": {
               "recognition": {
                 "type": "OCR",
@@ -1991,6 +2227,43 @@
             "S_ClickEra": {
               "target": [849, 378, 1, 1]
             },
+            "S_Boss_E2_R1": {"enabled": false},
+            "S_Boss_E2_R2_1": {"enabled": false},
+            "S_Boss_E2_R2_2": {"enabled": false},
+            "S_Boss_E2_R3_1": {"enabled": false},
+            "S_Boss_E2_R3_2": {"enabled": false},
+            "S_Boss_E2_R3_3": {"enabled": false},
+            "S_Boss_E2_R4": {"enabled": false},
+            "S_Boss_E3_R1": {"enabled": false},
+            "S_Boss_E3_R2": {"enabled": false},
+            "S_Boss_E3_R3": {"enabled": false},
+            "S_Boss_E3_R4": {"enabled": false},
+            "S_Boss_E4_R1": {"enabled": false},
+            "S_Boss_E4_R2": {"enabled": false},
+            "S_Boss_E4_R3": {"enabled": false},
+            "S_Boss_E4_R4": {"enabled": false},
+            "S_Boss_E5_R1": {"enabled": false},
+            "S_Boss_E5_R2": {"enabled": false},
+            "S_Boss_E5_R3": {"enabled": false},
+            "S_Boss_E5_R3_2": {"enabled": false},
+            "S_Boss_E5_R4_1": {"enabled": false},
+            "S_Boss_E5_R4_2": {"enabled": false},
+            "S_Boss_E6_R1": {"enabled": false},
+            "S_Boss_E6_R1_2": {"enabled": false},
+            "S_Boss_E6_R2": {"enabled": false},
+            "S_Boss_E6_R3": {"enabled": false},
+            "S_Boss_E6_R4": {"enabled": false},
+            "S_Boss_E8_R1": {"enabled": false},
+            "S_Boss_E8_R2": {"enabled": false},
+            "S_Boss_E8_R3": {"enabled": false},
+            "S_Boss_E8_R4": {"enabled": false},
+            "S_MidRetreat_E4_R1_1": {"enabled": false},
+            "S_MidRetreat_E4_R1_2": {"enabled": false},
+            "S_MidRetreat_E6_R1": {"enabled": false},
+            "S_MidRetreat_E8_R1": {"enabled": false},
+            "S_MidRetreat_E8_R2": {"enabled": false},
+            "S_MidRetreat_E8_R3": {"enabled": false},
+            "S_MidRetreat_E8_R4": {"enabled": false},
             "S_VerifyEra": {
               "recognition": {
                 "type": "OCR",
@@ -2009,6 +2282,41 @@
             "S_ClickEra": {
               "target": [956, 519, 1, 1]
             },
+            "S_Boss_E2_R1": {"enabled": false},
+            "S_Boss_E2_R2_1": {"enabled": false},
+            "S_Boss_E2_R2_2": {"enabled": false},
+            "S_Boss_E2_R3_1": {"enabled": false},
+            "S_Boss_E2_R3_2": {"enabled": false},
+            "S_Boss_E2_R3_3": {"enabled": false},
+            "S_Boss_E2_R4": {"enabled": false},
+            "S_Boss_E3_R1": {"enabled": false},
+            "S_Boss_E3_R2": {"enabled": false},
+            "S_Boss_E3_R3": {"enabled": false},
+            "S_Boss_E3_R4": {"enabled": false},
+            "S_Boss_E4_R1": {"enabled": false},
+            "S_Boss_E4_R2": {"enabled": false},
+            "S_Boss_E4_R3": {"enabled": false},
+            "S_Boss_E4_R4": {"enabled": false},
+            "S_Boss_E5_R1": {"enabled": false},
+            "S_Boss_E5_R2": {"enabled": false},
+            "S_Boss_E5_R3": {"enabled": false},
+            "S_Boss_E5_R3_2": {"enabled": false},
+            "S_Boss_E5_R4_1": {"enabled": false},
+            "S_Boss_E5_R4_2": {"enabled": false},
+            "S_Boss_E6_R1": {"enabled": false},
+            "S_Boss_E6_R1_2": {"enabled": false},
+            "S_Boss_E6_R2": {"enabled": false},
+            "S_Boss_E6_R3": {"enabled": false},
+            "S_Boss_E6_R4": {"enabled": false},
+            "S_Boss_E7_R1": {"enabled": false},
+            "S_Boss_E7_R2_1": {"enabled": false},
+            "S_Boss_E7_R2_2": {"enabled": false},
+            "S_Boss_E7_R3_1": {"enabled": false},
+            "S_Boss_E7_R3_2": {"enabled": false},
+            "S_Boss_E7_R4": {"enabled": false},
+            "S_MidRetreat_E4_R1_1": {"enabled": false},
+            "S_MidRetreat_E4_R1_2": {"enabled": false},
+            "S_MidRetreat_E6_R1": {"enabled": false},
             "S_VerifyEra": {
               "recognition": {
                 "type": "OCR",
@@ -2033,7 +2341,38 @@
           "pipeline_override": {
             "S_ClickRegion": {
               "target": [191, 308, 62, 3]
-            }
+            },
+            "S_Boss_E2_R2_1": {"enabled": false},
+            "S_Boss_E2_R2_2": {"enabled": false},
+            "S_Boss_E2_R3_1": {"enabled": false},
+            "S_Boss_E2_R3_2": {"enabled": false},
+            "S_Boss_E2_R3_3": {"enabled": false},
+            "S_Boss_E2_R4": {"enabled": false},
+            "S_Boss_E3_R2": {"enabled": false},
+            "S_Boss_E3_R3": {"enabled": false},
+            "S_Boss_E3_R4": {"enabled": false},
+            "S_Boss_E4_R2": {"enabled": false},
+            "S_Boss_E4_R3": {"enabled": false},
+            "S_Boss_E4_R4": {"enabled": false},
+            "S_Boss_E5_R2": {"enabled": false},
+            "S_Boss_E5_R3": {"enabled": false},
+            "S_Boss_E5_R3_2": {"enabled": false},
+            "S_Boss_E5_R4_1": {"enabled": false},
+            "S_Boss_E5_R4_2": {"enabled": false},
+            "S_Boss_E6_R2": {"enabled": false},
+            "S_Boss_E6_R3": {"enabled": false},
+            "S_Boss_E6_R4": {"enabled": false},
+            "S_Boss_E7_R2_1": {"enabled": false},
+            "S_Boss_E7_R2_2": {"enabled": false},
+            "S_Boss_E7_R3_1": {"enabled": false},
+            "S_Boss_E7_R3_2": {"enabled": false},
+            "S_Boss_E7_R4": {"enabled": false},
+            "S_Boss_E8_R2": {"enabled": false},
+            "S_Boss_E8_R3": {"enabled": false},
+            "S_Boss_E8_R4": {"enabled": false},
+            "S_MidRetreat_E8_R2": {"enabled": false},
+            "S_MidRetreat_E8_R3": {"enabled": false},
+            "S_MidRetreat_E8_R4": {"enabled": false}
           }
         },
         {
@@ -2042,7 +2381,40 @@
           "pipeline_override": {
             "S_ClickRegion": {
               "target": [495, 307, 42, 3]
-            }
+            },
+            "S_Boss_E2_R1": {"enabled": false},
+            "S_Boss_E2_R3_1": {"enabled": false},
+            "S_Boss_E2_R3_2": {"enabled": false},
+            "S_Boss_E2_R3_3": {"enabled": false},
+            "S_Boss_E2_R4": {"enabled": false},
+            "S_Boss_E3_R1": {"enabled": false},
+            "S_Boss_E3_R3": {"enabled": false},
+            "S_Boss_E3_R4": {"enabled": false},
+            "S_Boss_E4_R1": {"enabled": false},
+            "S_Boss_E4_R3": {"enabled": false},
+            "S_Boss_E4_R4": {"enabled": false},
+            "S_Boss_E5_R1": {"enabled": false},
+            "S_Boss_E5_R3": {"enabled": false},
+            "S_Boss_E5_R3_2": {"enabled": false},
+            "S_Boss_E5_R4_1": {"enabled": false},
+            "S_Boss_E5_R4_2": {"enabled": false},
+            "S_Boss_E6_R1": {"enabled": false},
+            "S_Boss_E6_R1_2": {"enabled": false},
+            "S_Boss_E6_R3": {"enabled": false},
+            "S_Boss_E6_R4": {"enabled": false},
+            "S_Boss_E7_R1": {"enabled": false},
+            "S_Boss_E7_R3_1": {"enabled": false},
+            "S_Boss_E7_R3_2": {"enabled": false},
+            "S_Boss_E7_R4": {"enabled": false},
+            "S_Boss_E8_R1": {"enabled": false},
+            "S_Boss_E8_R3": {"enabled": false},
+            "S_Boss_E8_R4": {"enabled": false},
+            "S_MidRetreat_E4_R1_1": {"enabled": false},
+            "S_MidRetreat_E4_R1_2": {"enabled": false},
+            "S_MidRetreat_E6_R1": {"enabled": false},
+            "S_MidRetreat_E8_R1": {"enabled": false},
+            "S_MidRetreat_E8_R3": {"enabled": false},
+            "S_MidRetreat_E8_R4": {"enabled": false}
           }
         },
         {
@@ -2051,7 +2423,38 @@
           "pipeline_override": {
             "S_ClickRegion": {
               "target": [804, 307, 53, 3]
-            }
+            },
+            "S_Boss_E2_R1": {"enabled": false},
+            "S_Boss_E2_R2_1": {"enabled": false},
+            "S_Boss_E2_R2_2": {"enabled": false},
+            "S_Boss_E2_R4": {"enabled": false},
+            "S_Boss_E3_R1": {"enabled": false},
+            "S_Boss_E3_R2": {"enabled": false},
+            "S_Boss_E3_R4": {"enabled": false},
+            "S_Boss_E4_R1": {"enabled": false},
+            "S_Boss_E4_R2": {"enabled": false},
+            "S_Boss_E4_R4": {"enabled": false},
+            "S_Boss_E5_R1": {"enabled": false},
+            "S_Boss_E5_R2": {"enabled": false},
+            "S_Boss_E5_R4_1": {"enabled": false},
+            "S_Boss_E5_R4_2": {"enabled": false},
+            "S_Boss_E6_R1": {"enabled": false},
+            "S_Boss_E6_R1_2": {"enabled": false},
+            "S_Boss_E6_R2": {"enabled": false},
+            "S_Boss_E6_R4": {"enabled": false},
+            "S_Boss_E7_R1": {"enabled": false},
+            "S_Boss_E7_R2_1": {"enabled": false},
+            "S_Boss_E7_R2_2": {"enabled": false},
+            "S_Boss_E7_R4": {"enabled": false},
+            "S_Boss_E8_R1": {"enabled": false},
+            "S_Boss_E8_R2": {"enabled": false},
+            "S_Boss_E8_R4": {"enabled": false},
+            "S_MidRetreat_E4_R1_1": {"enabled": false},
+            "S_MidRetreat_E4_R1_2": {"enabled": false},
+            "S_MidRetreat_E6_R1": {"enabled": false},
+            "S_MidRetreat_E8_R1": {"enabled": false},
+            "S_MidRetreat_E8_R2": {"enabled": false},
+            "S_MidRetreat_E8_R4": {"enabled": false}
           }
         },
         {
@@ -2060,7 +2463,41 @@
           "pipeline_override": {
             "S_ClickRegion": {
               "target": [984, 307, 48, 3]
-            }
+            },
+            "S_Boss_E2_R1": {"enabled": false},
+            "S_Boss_E2_R2_1": {"enabled": false},
+            "S_Boss_E2_R2_2": {"enabled": false},
+            "S_Boss_E2_R3_1": {"enabled": false},
+            "S_Boss_E2_R3_2": {"enabled": false},
+            "S_Boss_E2_R3_3": {"enabled": false},
+            "S_Boss_E3_R1": {"enabled": false},
+            "S_Boss_E3_R2": {"enabled": false},
+            "S_Boss_E3_R3": {"enabled": false},
+            "S_Boss_E4_R1": {"enabled": false},
+            "S_Boss_E4_R2": {"enabled": false},
+            "S_Boss_E4_R3": {"enabled": false},
+            "S_Boss_E5_R1": {"enabled": false},
+            "S_Boss_E5_R2": {"enabled": false},
+            "S_Boss_E5_R3": {"enabled": false},
+            "S_Boss_E5_R3_2": {"enabled": false},
+            "S_Boss_E6_R1": {"enabled": false},
+            "S_Boss_E6_R1_2": {"enabled": false},
+            "S_Boss_E6_R2": {"enabled": false},
+            "S_Boss_E6_R3": {"enabled": false},
+            "S_Boss_E7_R1": {"enabled": false},
+            "S_Boss_E7_R2_1": {"enabled": false},
+            "S_Boss_E7_R2_2": {"enabled": false},
+            "S_Boss_E7_R3_1": {"enabled": false},
+            "S_Boss_E7_R3_2": {"enabled": false},
+            "S_Boss_E8_R1": {"enabled": false},
+            "S_Boss_E8_R2": {"enabled": false},
+            "S_Boss_E8_R3": {"enabled": false},
+            "S_MidRetreat_E4_R1_1": {"enabled": false},
+            "S_MidRetreat_E4_R1_2": {"enabled": false},
+            "S_MidRetreat_E6_R1": {"enabled": false},
+            "S_MidRetreat_E8_R1": {"enabled": false},
+            "S_MidRetreat_E8_R2": {"enabled": false},
+            "S_MidRetreat_E8_R3": {"enabled": false}
           }
         }
       ]
@@ -2147,25 +2584,8 @@
     "S_选择阵形": {
       "name": "S_选择阵形",
       "label": "选择阵形",
-      "description": "不启用时靠游戏内自动选择阵形；敌方队形不明导致卡在阵形选择界面时，兜底点击逆行阵继续。",
-      "default_case": "逆行阵",
+      "default_case": "鱼鳞阵",
       "cases": [
-        {
-          "name": "不启用",
-          "DisplayName": "不启用",
-          "pipeline_override": {
-            "S_IsFormationSelect": {
-              "action": {
-                "type": "Custom",
-                "param": {
-                  "custom_action": "FormationFallbackAction",
-                  "custom_action_param": {"wait_ms": 4000, "target": [1017, 421], "repeat": 2}
-                }
-              },
-              "repeat": 1
-            }
-          }
-        },
         {
           "name": "鱼鳞阵",
           "DisplayName": "鱼鳞阵",
@@ -2229,65 +2649,61 @@
       "cases": [
         {
           "name": "",
-          "option": ["S_补充方式"],
+          "option": ["S_刀装补充方式"],
           "pipeline_override": {
             "IsEquipmentShortagePopup": {"enabled": true}
           }
         }
       ],
       "default_case": [],
-      "description": "出阵前检测刀装不足弹窗并自动补充。使用前请将部队保存至对应的记录槽。"
+      "description": "出阵前检测刀装不足弹窗并自动补充。选择使用部队记录时，请提前将部队保存至对应的记录槽。"
     },
-    "S_补充方式": {
-      "name": "S_补充方式",
+    "S_刀装补充方式": {
+      "name": "S_刀装补充方式",
       "label": "补充方式",
       "type": "select",
       "inline_sub_options": true,
+      "default_case": "使用部队记录",
       "cases": [
         {
-          "name": "record",
-          "label": "记录补充",
-          "option": [
-            "S_记录不足时自动装备刀装"
-          ]
+          "name": "使用部队记录",
+          "option": ["S_记录不足时自动装备刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": true},
+            "EnterDirectAutoEquip": {"enabled": false}
+          }
         },
         {
-          "name": "direct",
-          "label": "直接补充（缺了自动做）",
-          "option": [
-            "S_使用远程刀装"
-          ],
+          "name": "使用一键装备",
+          "option": ["S_使用远程刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": false},
+            "EnterDirectAutoEquip": {"enabled": true},
+            "StopOnRemainingShortage": {"enabled": false}
+          }
+        },
+        {
+          "name": "直接补充（缺了自动做）",
+          "option": ["S_使用远程刀装"],
           "pipeline_override": {
             "IsEquipmentShortagePopup": {
-              "next": [
-                "VerifyEquipmentShortageTeamSelect",
-                "IsEquipmentShortagePopup"
-              ]
+              "next": ["VerifyEquipmentShortageTeamSelect", "IsEquipmentShortagePopup"]
             },
             "IsEquipmentPanelVisible": {
-              "next": [
-                "DirectSupplyGate",
-                "DirectSupplyDone"
-              ]
+              "next": ["DirectSupplyGate", "DirectSupplyDone"]
             },
-            "EnterTroopRecord": {
-              "enabled": false
-            },
-            "ConfirmRecordEquipmentShortage": {
-              "enabled": false
-            },
-            "StopOnRemainingShortage": {
-              "enabled": false
-            }
+            "EnterTroopRecord": {"enabled": false},
+            "ConfirmRecordEquipmentShortage": {"enabled": false},
+            "StopOnRemainingShortage": {"enabled": false},
+            "EnterDirectAutoEquip": {"enabled": true}
           }
         }
       ],
-      "default_case": "record",
-      "description": "直接补充不走部队记录：缺刀装直接自动装备，库存不足时按工具页「刀装制作」的配方制作后继续装备。"
+      "description": "直接补充（缺了自动做）不走部队记录：缺刀装直接自动装备，库存不足时按工具页「刀装制作」的配方制作后继续装备。"
     },
     "S_记录不足时自动装备刀装": {
       "name": "S_记录不足时自动装备刀装",
-      "label": "记录中刀装不足时使用自动装备刀装",
+      "label": "记录中刀装不足时使用一键装备",
       "type": "switch",
       "inline_sub_options": true,
       "cases": [
@@ -2303,7 +2719,6 @@
         {
           "name": "No",
           "label": "关闭",
-          "option": ["S_使用远程刀装"],
           "pipeline_override": {
             "ConfirmRecordEquipmentShortage": {"enabled": false},
             "StopOnRemainingShortage": {"enabled": true}
@@ -2775,7 +3190,12 @@
       "cases": [
         {
           "name": "",
-          "pipeline_override": {"S_FatigueDetect": {"enabled": true}, "S_GuiFatigueLog": {"next": ["S_FatigueBrushClickRetreat", "S_DetectWhereAmI"]}}
+          "pipeline_override": {
+            "S_FatigueDetect": {"enabled": true},
+            "S_GuiFatigueLog": {
+              "next": ["S_FatigueBrushClickRetreat", "S_DetectWhereAmI"]
+            }
+          }
         }
       ],
       "default_case": [],
@@ -4821,7 +5241,16 @@
           "DisplayName": "刷花",
           "option": ["疲劳处理刷花阈值"],
           "pipeline_override": {
-            "SP_FatigueCheck": {"enabled": true}
+            "SP_FatigueCheck": {"enabled": true},
+            "TF_FatigueBrushClickRetreat": {"enabled": true},
+            "TF_FatigueBrushConfirmRetreat": {
+              "focus": {
+                "Node.Action.Succeeded": {
+                  "content": "[常驻作战] 返回本丸",
+                  "display": "file"
+                }
+              }
+            }
           }
         },
         {
@@ -5423,26 +5852,8 @@
     "U_选择阵形": {
       "name": "U_选择阵形",
       "label": "选择阵形",
-      "description": "不启用时靠游戏内自动选择阵形；敌方队形不明导致卡在阵形选择界面时，兜底点击逆行阵继续。",
-      "default_case": "逆行阵",
+      "default_case": "鱼鳞阵",
       "cases": [
-        {
-          "name": "不启用",
-          "DisplayName": "不启用",
-          "pipeline_override": {
-            "U_IsFormationSelect": {
-              "action": {
-                "type": "Custom",
-                "param": {
-                  "custom_action": "FormationFallbackAction",
-                  "custom_action_param": {"wait_ms": 4000, "target": [1017, 421], "repeat": 2}
-                }
-              },
-              "repeat": 1,
-              "next": ["U_DetectWhereAmI"]
-            }
-          }
-        },
         {
           "name": "鱼鳞阵",
           "DisplayName": "鱼鳞阵",
@@ -5537,65 +5948,61 @@
       "cases": [
         {
           "name": "",
-          "option": ["U_补充方式"],
+          "option": ["U_刀装补充方式"],
           "pipeline_override": {
             "AC_SupplyEquipment": {"enabled": true},
             "AC_StopOnEquipmentPopup": {"enabled": false}
           }
         }
       ],
-      "description": "出阵前检测刀装不足弹窗并自动补充。使用前请将部队保存至对应的记录槽。"
+      "description": "出阵前检测刀装不足弹窗并自动补充。选择使用部队记录时，请提前将部队保存至对应的记录槽。"
     },
-    "U_补充方式": {
-      "name": "U_补充方式",
+    "U_刀装补充方式": {
+      "name": "U_刀装补充方式",
       "label": "补充方式",
       "type": "select",
       "inline_sub_options": true,
+      "default_case": "使用部队记录",
       "cases": [
         {
-          "name": "record",
-          "label": "记录补充",
-          "option": [
-            "U_记录不足时自动装备刀装"
-          ]
+          "name": "使用部队记录",
+          "option": ["U_记录不足时自动装备刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": true},
+            "EnterDirectAutoEquip": {"enabled": false}
+          }
         },
         {
-          "name": "direct",
-          "label": "直接补充（缺了自动做）",
-          "option": [
-            "U_使用远程刀装"
-          ],
+          "name": "使用一键装备",
+          "option": ["U_使用远程刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": false},
+            "EnterDirectAutoEquip": {"enabled": true},
+            "StopOnRemainingShortage": {"enabled": false}
+          }
+        },
+        {
+          "name": "直接补充（缺了自动做）",
+          "option": ["U_使用远程刀装"],
           "pipeline_override": {
             "IsEquipmentShortagePopup": {
-              "next": [
-                "VerifyEquipmentShortageTeamSelect",
-                "IsEquipmentShortagePopup"
-              ]
+              "next": ["VerifyEquipmentShortageTeamSelect", "IsEquipmentShortagePopup"]
             },
             "IsEquipmentPanelVisible": {
-              "next": [
-                "DirectSupplyGate",
-                "DirectSupplyDone"
-              ]
+              "next": ["DirectSupplyGate", "DirectSupplyDone"]
             },
-            "EnterTroopRecord": {
-              "enabled": false
-            },
-            "ConfirmRecordEquipmentShortage": {
-              "enabled": false
-            },
-            "StopOnRemainingShortage": {
-              "enabled": false
-            }
+            "EnterTroopRecord": {"enabled": false},
+            "ConfirmRecordEquipmentShortage": {"enabled": false},
+            "StopOnRemainingShortage": {"enabled": false},
+            "EnterDirectAutoEquip": {"enabled": true}
           }
         }
       ],
-      "default_case": "record",
-      "description": "直接补充不走部队记录：缺刀装直接自动装备，库存不足时按工具页「刀装制作」的配方制作后继续装备。"
+      "description": "直接补充（缺了自动做）不走部队记录：缺刀装直接自动装备，库存不足时按工具页「刀装制作」的配方制作后继续装备。"
     },
     "U_记录不足时自动装备刀装": {
       "name": "U_记录不足时自动装备刀装",
-      "label": "记录中刀装不足时使用自动装备刀装",
+      "label": "记录中刀装不足时使用一键装备",
       "type": "switch",
       "inline_sub_options": true,
       "cases": [
@@ -5611,7 +6018,6 @@
         {
           "name": "No",
           "label": "关闭",
-          "option": ["U_使用远程刀装"],
           "pipeline_override": {
             "ConfirmRecordEquipmentShortage": {"enabled": false},
             "StopOnRemainingShortage": {"enabled": true}
@@ -6060,7 +6466,12 @@
       "cases": [
         {
           "name": "",
-          "pipeline_override": {"U_FatigueDetect": {"enabled": true, "next": ["U_FatigueBrushClickRetreat", "U_DetectWhereAmI"]}}
+          "pipeline_override": {
+            "U_FatigueDetect": {
+              "enabled": true,
+              "next": ["U_FatigueBrushClickRetreat", "U_DetectWhereAmI"]
+            }
+          }
         }
       ],
       "default_case": [],
@@ -6089,7 +6500,16 @@
           "DisplayName": "刷花",
           "option": ["疲劳处理刷花阈值"],
           "pipeline_override": {
-            "SP_FatigueCheck": {"enabled": true}
+            "SP_FatigueCheck": {"enabled": true},
+            "TF_FatigueBrushClickRetreat": {"enabled": true},
+            "TF_FatigueBrushConfirmRetreat": {
+              "focus": {
+                "Node.Action.Succeeded": {
+                  "content": "[大阪挖地] 返回本丸",
+                  "display": "file"
+                }
+              }
+            }
           }
         }
       ],
@@ -8493,31 +8913,41 @@
         {
           "name": "记录一",
           "pipeline_override": {
-            "FB_SaveRecordSlot": {"target": [1209, 140, 30, 71]}
+            "FB_SaveRecordSlot": {
+              "target": [1209, 140, 30, 71]
+            }
           }
         },
         {
           "name": "记录二",
           "pipeline_override": {
-            "FB_SaveRecordSlot": {"target": [1209, 250, 30, 71]}
+            "FB_SaveRecordSlot": {
+              "target": [1209, 250, 30, 71]
+            }
           }
         },
         {
           "name": "记录三",
           "pipeline_override": {
-            "FB_SaveRecordSlot": {"target": [1209, 360, 30, 71]}
+            "FB_SaveRecordSlot": {
+              "target": [1209, 360, 30, 71]
+            }
           }
         },
         {
           "name": "记录四",
           "pipeline_override": {
-            "FB_SaveRecordSlot": {"target": [1209, 465, 30, 71]}
+            "FB_SaveRecordSlot": {
+              "target": [1209, 465, 30, 71]
+            }
           }
         },
         {
           "name": "记录五",
           "pipeline_override": {
-            "FB_SaveRecordSlot": {"target": [1209, 575, 30, 71]}
+            "FB_SaveRecordSlot": {
+              "target": [1209, 575, 30, 71]
+            }
           }
         }
       ]
@@ -8619,6 +9049,67 @@
                   "roi": [576, 109, 1, 1]
                 }
               }
+            }
+          }
+        }
+      ]
+    },
+    "FB_选择阵形": {
+      "name": "FB_选择阵形",
+      "label": "选择阵形",
+      "default_case": "鱼鳞阵",
+      "cases": [
+        {
+          "name": "鱼鳞阵",
+          "DisplayName": "鱼鳞阵",
+          "pipeline_override": {
+            "FB_IsFormationSelect": {
+              "target": [212, 234, 1, 1]
+            }
+          }
+        },
+        {
+          "name": "横队阵",
+          "DisplayName": "横队阵",
+          "pipeline_override": {
+            "FB_IsFormationSelect": {
+              "target": [591, 234, 1, 1]
+            }
+          }
+        },
+        {
+          "name": "雁行阵",
+          "DisplayName": "雁行阵",
+          "pipeline_override": {
+            "FB_IsFormationSelect": {
+              "target": [1037, 222, 1, 1]
+            }
+          }
+        },
+        {
+          "name": "鹤翼阵",
+          "DisplayName": "鹤翼阵",
+          "pipeline_override": {
+            "FB_IsFormationSelect": {
+              "target": [195, 431, 1, 1]
+            }
+          }
+        },
+        {
+          "name": "方阵",
+          "DisplayName": "方阵",
+          "pipeline_override": {
+            "FB_IsFormationSelect": {
+              "target": [625, 407, 1, 1]
+            }
+          }
+        },
+        {
+          "name": "逆行阵",
+          "DisplayName": "逆行阵",
+          "pipeline_override": {
+            "FB_IsFormationSelect": {
+              "target": [1017, 421, 1, 1]
             }
           }
         }
@@ -8849,33 +9340,6 @@
           }
         },
         {
-          "name": "普白山修刀",
-          "DisplayName": "普白山修刀",
-          "pipeline_override": {
-            "IsPreDamage": {"enabled": false},
-            "THR_IsPreDamage": {"enabled": true},
-            "FB_StopOnDamagePopup": {"enabled": false},
-            "THR_ClickHakusanTypeFilter": {"enabled": true}
-          }
-        },
-        {
-          "name": "极白山修刀",
-          "DisplayName": "极白山修刀",
-          "pipeline_override": {
-            "IsPreDamage": {"enabled": false},
-            "THR_IsPreDamage": {"enabled": true},
-            "FB_StopOnDamagePopup": {"enabled": false},
-            "THR_ClickHakusanTypeFilter": {
-              "enabled": true,
-              "action": {
-                "param": {
-                  "target": [414, 435, 70, 34]
-                }
-              }
-            }
-          }
-        },
-        {
           "name": "停止",
           "DisplayName": "停止",
           "pipeline_override": {
@@ -8884,8 +9348,7 @@
             "THR_IsPreDamage": {"enabled": false}
           }
         }
-      ],
-      "description": "白山修刀注意事项：  \n使用白山修刀前，请自行将需要使用的白山吉光标记为「喜爱」。  \n待修复刀剑必须提前装备御守。  \n出阵前，若白山吉光疲劳值低于35，会先自动为白山刷花至满疲劳。  \n出阵前会自动为白山吉光和待修复刀剑重新使用「自动装备刀装」，装备非远程刀装，并卸下待修复刀剑的马匹。请保证有足够的刀装可供使用。待修复刀剑为薙刀或大太刀时，请自行确保其在上述装备状态下的速度低于白山吉光。  \n使用本功能导致的一切后果自负。"
+      ]
     },
     "疲劳阈值": {
       "name": "疲劳阈值",
@@ -9739,25 +10202,8 @@
       "label": "选择阵形",
       "description": "不启用时靠游戏内自动选择阵形；敌方队形不明导致卡在阵形选择界面时，兜底点击逆行阵继续。",
       "type": "select",
-      "default_case": "不启用",
+      "default_case": "鱼鳞阵",
       "cases": [
-        {
-          "name": "不启用",
-          "label": "不启用",
-          "pipeline_override": {
-            "DT_DrillIsInFormationSelect": {
-              "action": {
-                "type": "Custom",
-                "param": {
-                  "custom_action": "FormationFallbackAction",
-                  "custom_action_param": {"wait_ms": 4000, "target": [1017, 421], "repeat": 2}
-                }
-              },
-              "repeat": 1,
-              "next": ["DT_DrillBattleHub"]
-            }
-          }
-        },
         {
           "name": "鱼鳞阵",
           "label": "鱼鳞阵",
@@ -10422,25 +10868,8 @@
     "HV_选择阵形": {
       "name": "HV_选择阵形",
       "label": "选择阵形",
-      "description": "不启用时靠游戏内自动选择阵形；敌方队形不明导致卡在阵形选择界面时，兜底点击逆行阵继续。",
-      "default_case": "逆行阵",
+      "default_case": "鱼鳞阵",
       "cases": [
-        {
-          "name": "不启用",
-          "DisplayName": "不启用",
-          "pipeline_override": {
-            "HV_IsFormationSelect": {
-              "action": {
-                "type": "Custom",
-                "param": {
-                  "custom_action": "FormationFallbackAction",
-                  "custom_action_param": {"wait_ms": 4000, "target": [1017, 421], "repeat": 2}
-                }
-              },
-              "repeat": 1
-            }
-          }
-        },
         {
           "name": "鱼鳞阵",
           "DisplayName": "鱼鳞阵",
@@ -10586,7 +11015,16 @@
           "DisplayName": "刷花",
           "option": ["疲劳处理刷花阈值"],
           "pipeline_override": {
-            "HV_FatigueCheck": {"enabled": true}
+            "HV_FatigueCheck": {"enabled": true},
+            "TF_FatigueBrushClickRetreat": {"enabled": true},
+            "TF_FatigueBrushConfirmRetreat": {
+              "focus": {
+                "Node.Action.Succeeded": {
+                  "content": "[刷收获物] 返回本丸",
+                  "display": "file"
+                }
+              }
+            }
           }
         },
         {
@@ -10608,25 +11046,57 @@
       "cases": [
         {
           "name": "",
-          "option": ["HV_补充方式"],
+          "option": ["HV_刀装补充方式"],
           "pipeline_override": {
-            "HV_PostSortieHub": {
-              "next": [
-                "IsPreDamage",
-                "HV_StopOnDamagePopup",
-                "IsEquipmentShortagePopup",
-                "HV_StopOnEquipmentPopup",
-                "HV_PostKebiishi1",
-                "HV_PostKebiishi2",
-                "HV_IsPreSortieConfirm",
-                "HV_SortieSuccess"
-              ]
-            }
+            "HV_StopOnEquipmentPopup": {"enabled": false}
           }
         }
       ],
       "default_case": [],
-      "description": "出阵前检测刀装不足弹窗并自动补充。使用前请将部队保存至对应的记录槽。"
+      "description": "出阵前检测刀装不足弹窗并自动补充。选择使用部队记录时，请提前将部队保存至对应的记录槽。"
+    },
+    "HV_刀装补充方式": {
+      "name": "HV_刀装补充方式",
+      "label": "补充方式",
+      "type": "select",
+      "inline_sub_options": true,
+      "default_case": "使用部队记录",
+      "cases": [
+        {
+          "name": "使用部队记录",
+          "option": ["HV_记录不足时自动装备刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": true},
+            "EnterDirectAutoEquip": {"enabled": false}
+          }
+        },
+        {
+          "name": "使用一键装备",
+          "option": ["HV_使用远程刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": false},
+            "EnterDirectAutoEquip": {"enabled": true},
+            "StopOnRemainingShortage": {"enabled": false}
+          }
+        },
+        {
+          "name": "直接补充（缺了自动做）",
+          "option": ["HV_使用远程刀装"],
+          "pipeline_override": {
+            "IsEquipmentShortagePopup": {
+              "next": ["VerifyEquipmentShortageTeamSelect", "IsEquipmentShortagePopup"]
+            },
+            "IsEquipmentPanelVisible": {
+              "next": ["DirectSupplyGate", "DirectSupplyDone"]
+            },
+            "EnterTroopRecord": {"enabled": false},
+            "ConfirmRecordEquipmentShortage": {"enabled": false},
+            "StopOnRemainingShortage": {"enabled": false},
+            "EnterDirectAutoEquip": {"enabled": true}
+          }
+        }
+      ],
+      "description": "直接补充（缺了自动做）不走部队记录：缺刀装直接自动装备，库存不足时按工具页「刀装制作」的配方制作后继续装备。"
     },
     "HV_刀装保护": {
       "name": "HV_刀装保护",
@@ -11024,56 +11494,9 @@
         }
       }
     },
-    "HV_补充方式": {
-      "name": "HV_补充方式",
-      "label": "补充方式",
-      "type": "select",
-      "inline_sub_options": true,
-      "cases": [
-        {
-          "name": "record",
-          "label": "记录补充",
-          "option": [
-            "HV_记录不足时自动装备刀装"
-          ]
-        },
-        {
-          "name": "direct",
-          "label": "直接补充（缺了自动做）",
-          "option": [
-            "HV_使用远程刀装"
-          ],
-          "pipeline_override": {
-            "IsEquipmentShortagePopup": {
-              "next": [
-                "VerifyEquipmentShortageTeamSelect",
-                "IsEquipmentShortagePopup"
-              ]
-            },
-            "IsEquipmentPanelVisible": {
-              "next": [
-                "DirectSupplyGate",
-                "DirectSupplyDone"
-              ]
-            },
-            "EnterTroopRecord": {
-              "enabled": false
-            },
-            "ConfirmRecordEquipmentShortage": {
-              "enabled": false
-            },
-            "StopOnRemainingShortage": {
-              "enabled": false
-            }
-          }
-        }
-      ],
-      "default_case": "record",
-      "description": "直接补充不走部队记录：缺刀装直接自动装备，库存不足时按工具页「刀装制作」的配方制作后继续装备。"
-    },
     "HV_记录不足时自动装备刀装": {
       "name": "HV_记录不足时自动装备刀装",
-      "label": "记录中刀装不足时使用自动装备刀装",
+      "label": "记录中刀装不足时使用一键装备",
       "type": "switch",
       "inline_sub_options": true,
       "cases": [
@@ -11089,7 +11512,6 @@
         {
           "name": "No",
           "label": "关闭",
-          "option": ["HV_使用远程刀装"],
           "pipeline_override": {
             "ConfirmRecordEquipmentShortage": {"enabled": false},
             "StopOnRemainingShortage": {"enabled": true}
@@ -11142,7 +11564,12 @@
       "cases": [
         {
           "name": "",
-          "pipeline_override": {"HV_FatigueDetect": {"enabled": true}, "HV_GuiFatigueLog": {"next": ["HV_FatigueBrushClickRetreat", "HV_DetectWhereAmI"]}}
+          "pipeline_override": {
+            "HV_FatigueDetect": {"enabled": true},
+            "HV_GuiFatigueLog": {
+              "next": ["HV_FatigueBrushClickRetreat", "HV_DetectWhereAmI"]
+            }
+          }
         }
       ],
       "default_case": [],
@@ -11180,7 +11607,7 @@
           "name": "",
           "option": ["HV_跳过位置", "按疲劳值升序重排全队"],
           "pipeline_override": {
-            "HV_DragCaptain": {"enabled": true}
+            "SP_DragCaptain": {"enabled": true}
           }
         }
       ],
@@ -12607,25 +13034,50 @@
       "cases": [
         {
           "name": "",
-          "option": ["RB_记录不足时自动装备刀装"],
+          "option": ["RB_刀装补充方式"],
           "pipeline_override": {
             "AC_SupplyEquipment": {"enabled": true},
             "AC_StopOnEquipmentPopup": {"enabled": false}
           }
         }
       ],
-      "description": "出阵前检测刀装不足弹窗并自动补充。使用前请将部队保存至对应的记录槽。"
+      "description": "出阵前检测刀装不足弹窗并自动补充。选择使用部队记录时，请提前将部队保存至对应的记录槽。"
+    },
+    "RB_刀装补充方式": {
+      "name": "RB_刀装补充方式",
+      "label": "补充方式",
+      "type": "select",
+      "inline_sub_options": true,
+      "default_case": "使用部队记录",
+      "cases": [
+        {
+          "name": "使用部队记录",
+          "option": ["RB_记录不足时自动装备刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": true},
+            "EnterDirectAutoEquip": {"enabled": false}
+          }
+        },
+        {
+          "name": "使用一键装备",
+          "option": ["RB_使用远程刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": false},
+            "EnterDirectAutoEquip": {"enabled": true},
+            "StopOnRemainingShortage": {"enabled": false}
+          }
+        }
+      ]
     },
     "RB_记录不足时自动装备刀装": {
       "name": "RB_记录不足时自动装备刀装",
-      "label": "记录中刀装不足时使用自动装备刀装",
+      "label": "记录中刀装不足时使用一键装备",
       "type": "switch",
       "inline_sub_options": true,
       "cases": [
         {
           "name": "No",
           "label": "关闭",
-          "option": ["RB_使用远程刀装"],
           "pipeline_override": {
             "ConfirmRecordEquipmentShortage": {"enabled": false},
             "StopOnRemainingShortage": {"enabled": true}
@@ -12831,25 +13283,50 @@
       "cases": [
         {
           "name": "",
-          "option": ["HP_记录不足时自动装备刀装"],
+          "option": ["HP_刀装补充方式"],
           "pipeline_override": {
             "AC_SupplyEquipment": {"enabled": true},
             "AC_StopOnEquipmentPopup": {"enabled": false}
           }
         }
       ],
-      "description": "出阵前检测刀装不足弹窗并自动补充。使用前请将部队保存至对应的记录槽。"
+      "description": "出阵前检测刀装不足弹窗并自动补充。选择使用部队记录时，请提前将部队保存至对应的记录槽。"
+    },
+    "HP_刀装补充方式": {
+      "name": "HP_刀装补充方式",
+      "label": "补充方式",
+      "type": "select",
+      "inline_sub_options": true,
+      "default_case": "使用部队记录",
+      "cases": [
+        {
+          "name": "使用部队记录",
+          "option": ["HP_记录不足时自动装备刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": true},
+            "EnterDirectAutoEquip": {"enabled": false}
+          }
+        },
+        {
+          "name": "使用一键装备",
+          "option": ["HP_使用远程刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": false},
+            "EnterDirectAutoEquip": {"enabled": true},
+            "StopOnRemainingShortage": {"enabled": false}
+          }
+        }
+      ]
     },
     "HP_记录不足时自动装备刀装": {
       "name": "HP_记录不足时自动装备刀装",
-      "label": "记录中刀装不足时使用自动装备刀装",
+      "label": "记录中刀装不足时使用一键装备",
       "type": "switch",
       "inline_sub_options": true,
       "cases": [
         {
           "name": "No",
           "label": "关闭",
-          "option": ["HP_使用远程刀装"],
           "pipeline_override": {
             "ConfirmRecordEquipmentShortage": {"enabled": false},
             "StopOnRemainingShortage": {"enabled": true}
@@ -13083,25 +13560,50 @@
       "cases": [
         {
           "name": "",
-          "option": ["HE_记录不足时自动装备刀装"],
+          "option": ["HE_刀装补充方式"],
           "pipeline_override": {
             "AC_SupplyEquipment": {"enabled": true},
             "AC_StopOnEquipmentPopup": {"enabled": false}
           }
         }
       ],
-      "description": "出阵前检测刀装不足弹窗并自动补充。使用前请将部队保存至对应的记录槽。"
+      "description": "出阵前检测刀装不足弹窗并自动补充。选择使用部队记录时，请提前将部队保存至对应的记录槽。"
+    },
+    "HE_刀装补充方式": {
+      "name": "HE_刀装补充方式",
+      "label": "补充方式",
+      "type": "select",
+      "inline_sub_options": true,
+      "default_case": "使用部队记录",
+      "cases": [
+        {
+          "name": "使用部队记录",
+          "option": ["HE_记录不足时自动装备刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": true},
+            "EnterDirectAutoEquip": {"enabled": false}
+          }
+        },
+        {
+          "name": "使用一键装备",
+          "option": ["HE_使用远程刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": false},
+            "EnterDirectAutoEquip": {"enabled": true},
+            "StopOnRemainingShortage": {"enabled": false}
+          }
+        }
+      ]
     },
     "HE_记录不足时自动装备刀装": {
       "name": "HE_记录不足时自动装备刀装",
-      "label": "记录中刀装不足时使用自动装备刀装",
+      "label": "记录中刀装不足时使用一键装备",
       "type": "switch",
       "inline_sub_options": true,
       "cases": [
         {
           "name": "No",
           "label": "关闭",
-          "option": ["HE_使用远程刀装"],
           "pipeline_override": {
             "ConfirmRecordEquipmentShortage": {"enabled": false},
             "StopOnRemainingShortage": {"enabled": true}
@@ -13335,25 +13837,50 @@
       "cases": [
         {
           "name": "",
-          "option": ["HK_记录不足时自动装备刀装"],
+          "option": ["HK_刀装补充方式"],
           "pipeline_override": {
             "AC_SupplyEquipment": {"enabled": true},
             "AC_StopOnEquipmentPopup": {"enabled": false}
           }
         }
       ],
-      "description": "出阵前检测刀装不足弹窗并自动补充。使用前请将部队保存至对应的记录槽。"
+      "description": "出阵前检测刀装不足弹窗并自动补充。选择使用部队记录时，请提前将部队保存至对应的记录槽。"
+    },
+    "HK_刀装补充方式": {
+      "name": "HK_刀装补充方式",
+      "label": "补充方式",
+      "type": "select",
+      "inline_sub_options": true,
+      "default_case": "使用部队记录",
+      "cases": [
+        {
+          "name": "使用部队记录",
+          "option": ["HK_记录不足时自动装备刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": true},
+            "EnterDirectAutoEquip": {"enabled": false}
+          }
+        },
+        {
+          "name": "使用一键装备",
+          "option": ["HK_使用远程刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": false},
+            "EnterDirectAutoEquip": {"enabled": true},
+            "StopOnRemainingShortage": {"enabled": false}
+          }
+        }
+      ]
     },
     "HK_记录不足时自动装备刀装": {
       "name": "HK_记录不足时自动装备刀装",
-      "label": "记录中刀装不足时使用自动装备刀装",
+      "label": "记录中刀装不足时使用一键装备",
       "type": "switch",
       "inline_sub_options": true,
       "cases": [
         {
           "name": "No",
           "label": "关闭",
-          "option": ["HK_使用远程刀装"],
           "pipeline_override": {
             "ConfirmRecordEquipmentShortage": {"enabled": false},
             "StopOnRemainingShortage": {"enabled": true}
@@ -13587,25 +14114,50 @@
       "cases": [
         {
           "name": "",
-          "option": ["EC_记录不足时自动装备刀装"],
+          "option": ["EC_刀装补充方式"],
           "pipeline_override": {
             "AC_SupplyEquipment": {"enabled": true},
             "AC_StopOnEquipmentPopup": {"enabled": false}
           }
         }
       ],
-      "description": "出阵前检测刀装不足弹窗并自动补充。使用前请将部队保存至对应的记录槽。"
+      "description": "出阵前检测刀装不足弹窗并自动补充。选择使用部队记录时，请提前将部队保存至对应的记录槽。"
+    },
+    "EC_刀装补充方式": {
+      "name": "EC_刀装补充方式",
+      "label": "补充方式",
+      "type": "select",
+      "inline_sub_options": true,
+      "default_case": "使用部队记录",
+      "cases": [
+        {
+          "name": "使用部队记录",
+          "option": ["EC_记录不足时自动装备刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": true},
+            "EnterDirectAutoEquip": {"enabled": false}
+          }
+        },
+        {
+          "name": "使用一键装备",
+          "option": ["EC_使用远程刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": false},
+            "EnterDirectAutoEquip": {"enabled": true},
+            "StopOnRemainingShortage": {"enabled": false}
+          }
+        }
+      ]
     },
     "EC_记录不足时自动装备刀装": {
       "name": "EC_记录不足时自动装备刀装",
-      "label": "记录中刀装不足时使用自动装备刀装",
+      "label": "记录中刀装不足时使用一键装备",
       "type": "switch",
       "inline_sub_options": true,
       "cases": [
         {
           "name": "No",
           "label": "关闭",
-          "option": ["EC_使用远程刀装"],
           "pipeline_override": {
             "ConfirmRecordEquipmentShortage": {"enabled": false},
             "StopOnRemainingShortage": {"enabled": true}
@@ -13811,25 +14363,50 @@
       "cases": [
         {
           "name": "",
-          "option": ["TT_记录不足时自动装备刀装"],
+          "option": ["TT_刀装补充方式"],
           "pipeline_override": {
             "AC_SupplyEquipment": {"enabled": true},
             "AC_StopOnEquipmentPopup": {"enabled": false}
           }
         }
       ],
-      "description": "出阵前检测刀装不足弹窗并自动补充。使用前请将部队保存至对应的记录槽。"
+      "description": "出阵前检测刀装不足弹窗并自动补充。选择使用部队记录时，请提前将部队保存至对应的记录槽。"
+    },
+    "TT_刀装补充方式": {
+      "name": "TT_刀装补充方式",
+      "label": "补充方式",
+      "type": "select",
+      "inline_sub_options": true,
+      "default_case": "使用部队记录",
+      "cases": [
+        {
+          "name": "使用部队记录",
+          "option": ["TT_记录不足时自动装备刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": true},
+            "EnterDirectAutoEquip": {"enabled": false}
+          }
+        },
+        {
+          "name": "使用一键装备",
+          "option": ["TT_使用远程刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": false},
+            "EnterDirectAutoEquip": {"enabled": true},
+            "StopOnRemainingShortage": {"enabled": false}
+          }
+        }
+      ]
     },
     "TT_记录不足时自动装备刀装": {
       "name": "TT_记录不足时自动装备刀装",
-      "label": "记录中刀装不足时使用自动装备刀装",
+      "label": "记录中刀装不足时使用一键装备",
       "type": "switch",
       "inline_sub_options": true,
       "cases": [
         {
           "name": "No",
           "label": "关闭",
-          "option": ["TT_使用远程刀装"],
           "pipeline_override": {
             "ConfirmRecordEquipmentShortage": {"enabled": false},
             "StopOnRemainingShortage": {"enabled": true}
@@ -14394,72 +14971,67 @@
       "cases": [
         {
           "name": "",
-          "option": ["A_补充方式"],
+          "option": ["A_刀装补充方式"],
           "pipeline_override": {
             "AC_SupplyEquipment": {"enabled": true},
             "AC_StopOnEquipmentPopup": {"enabled": false}
           }
         }
       ],
-      "description": "出阵前检测刀装不足弹窗并自动补充。使用前请将部队保存至对应的记录槽。"
+      "description": "出阵前检测刀装不足弹窗并自动补充。选择使用部队记录时，请提前将部队保存至对应的记录槽。"
     },
-    "A_补充方式": {
-      "name": "A_补充方式",
+    "A_刀装补充方式": {
+      "name": "A_刀装补充方式",
       "label": "补充方式",
       "type": "select",
       "inline_sub_options": true,
+      "default_case": "使用部队记录",
       "cases": [
         {
-          "name": "record",
-          "label": "记录补充",
-          "option": [
-            "A_记录不足时自动装备刀装"
-          ]
+          "name": "使用部队记录",
+          "option": ["A_记录不足时自动装备刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": true},
+            "EnterDirectAutoEquip": {"enabled": false}
+          }
         },
         {
-          "name": "direct",
-          "label": "直接补充（缺了自动做）",
-          "option": [
-            "A_使用远程刀装"
-          ],
+          "name": "使用一键装备",
+          "option": ["A_使用远程刀装"],
+          "pipeline_override": {
+            "EnterTroopRecord": {"enabled": false},
+            "EnterDirectAutoEquip": {"enabled": true},
+            "StopOnRemainingShortage": {"enabled": false}
+          }
+        },
+        {
+          "name": "直接补充（缺了自动做）",
+          "option": ["A_使用远程刀装"],
           "pipeline_override": {
             "IsEquipmentShortagePopup": {
-              "next": [
-                "VerifyEquipmentShortageTeamSelect",
-                "IsEquipmentShortagePopup"
-              ]
+              "next": ["VerifyEquipmentShortageTeamSelect", "IsEquipmentShortagePopup"]
             },
             "IsEquipmentPanelVisible": {
-              "next": [
-                "DirectSupplyGate",
-                "DirectSupplyDone"
-              ]
+              "next": ["DirectSupplyGate", "DirectSupplyDone"]
             },
-            "EnterTroopRecord": {
-              "enabled": false
-            },
-            "ConfirmRecordEquipmentShortage": {
-              "enabled": false
-            },
-            "StopOnRemainingShortage": {
-              "enabled": false
-            }
+            "EnterTroopRecord": {"enabled": false},
+            "ConfirmRecordEquipmentShortage": {"enabled": false},
+            "StopOnRemainingShortage": {"enabled": false},
+            "EnterDirectAutoEquip": {"enabled": true}
           }
         }
       ],
-      "default_case": "record",
-      "description": "直接补充不走部队记录：缺刀装直接自动装备，库存不足时按工具页「刀装制作」的配方制作后继续装备。"
+      "description": "直接补充（缺了自动做）不走部队记录：缺刀装直接自动装备，库存不足时按工具页「刀装制作」的配方制作后继续装备。"
     },
     "A_记录不足时自动装备刀装": {
       "name": "A_记录不足时自动装备刀装",
-      "label": "记录中刀装不足时使用自动装备刀装",
+      "label": "记录中刀装不足时使用一键装备",
       "type": "switch",
       "inline_sub_options": true,
       "cases": [
         {
           "name": "No",
           "label": "关闭",
-          "option": ["A_使用远程刀装"],
           "pipeline_override": {
             "ConfirmRecordEquipmentShortage": {"enabled": false},
             "StopOnRemainingShortage": {"enabled": true}

@@ -9,6 +9,29 @@ namespace Markdown.Avalonia.Html.Tests;
 public class SortiePipelineTests
 {
     [Fact]
+    public void 常驻作战误入选刀页后经公共流程确认部队选择再跳回()
+    {
+        var path = FindPipelinePath();
+        var pipeline = JsonNode.Parse(File.ReadAllText(path))!.AsObject();
+        var common = JsonNode.Parse(File.ReadAllText(Path.Combine(Path.GetDirectoryName(path)!, "Interruption.json")))!;
+        foreach (var source in new[] { "S_DetectWhereAmI", "S_IsTeamSelect", "S_PostSortieHub" })
+            Assert.Contains(pipeline[source]!["next"]!.AsArray(), item => item!.GetValue<string>() == "[JumpBack]BackFromSwordSelect");
+
+        var recovery = common["BackFromSwordSelect"]!;
+        var recognition = recovery["recognition"]!;
+        Assert.Equal("OCR", recognition["type"]!.GetValue<string>());
+        Assert.Equal("刀剑男士选择", recognition["param"]!["expected"]!.GetValue<string>());
+        Assert.Equal("[530,6,224,45]", recognition["param"]!["roi"]!.ToJsonString());
+        Assert.Equal("Click", recovery["action"]!["type"]!.GetValue<string>());
+        Assert.Equal("[137,11,31,30]", recovery["action"]!["param"]!["target"]!.ToJsonString());
+        Assert.Null(recovery["repeat"]);
+        var verify = common[Assert.Single(recovery["next"]!.AsArray())!.GetValue<string>()]!;
+        Assert.Equal("部队选择", verify["recognition"]!["param"]!["expected"]!.GetValue<string>());
+        Assert.Null(verify["action"]);
+        Assert.Null(verify["next"]);
+    }
+
+    [Fact]
     public void 常驻作战与活动综合分别挂载首次编队选项()
     {
         var root = Directory.GetParent(Path.GetDirectoryName(FindPipelinePath())!)!.Parent!.Parent!.Parent!.FullName;
@@ -182,7 +205,7 @@ public class SortiePipelineTests
         Assert.Null(pipeline["S_IsTeamSelect"]!["action"]);
         Assert.Null(pipeline["S_CaptainHub"]);
         var teamNext = pipeline["S_IsTeamSelect"]!["next"]!.AsArray().Select(item => item!.GetValue<string>()).ToArray();
-        Assert.Equal(new[] { "E_CheckTimerExpired", "SP_InitialFormation", "[JumpBack]SP_SelectTeam", "SP_DisableAutoMarch",
+        Assert.Equal(new[] { "[JumpBack]BackFromSwordSelect", "E_CheckTimerExpired", "SP_InitialFormation", "[JumpBack]SP_SelectTeam", "SP_DisableAutoMarch",
             "SP_EnableAutoMarch", "SP_ClickAutoMarchConfirm", "[JumpBack]SP_DragCaptain",
             "SP_FatigueCheck", "S_IsPreSortieConfirm" }, teamNext);
         Assert.False(prepare["SP_DragCaptain"]!["enabled"]!.GetValue<bool>());
@@ -346,6 +369,64 @@ public class SortiePipelineTests
             pipeline["TF_ClickAutoMarchDelegate"]!["recognition"]!["param"]!["roi"]!.AsArray()
                 .Select(item => item!.GetValue<int>()));
         Assert.Equal("TF_DissolveHub", pipeline["TF_ReturnFromAutoMarch"]!["next"]![0]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void 任务中刷花应先换队长再移除队员()
+    {
+        var pipelinePath = FindPipelinePath();
+        var repositoryRoot = Directory.GetParent(Path.GetDirectoryName(pipelinePath)!)!.Parent!.Parent!.Parent!.FullName;
+        var flowerPath = Path.Combine(repositoryRoot, "assets", "resource", "base", "pipeline", "TaskFlowerBrush.json");
+        var pipeline = JsonNode.Parse(File.ReadAllText(flowerPath))!.AsObject();
+
+        Assert.Equal(
+            ["[JumpBack]SP_DragCaptain", "TF_DissolveCheck", "TF_CheckFatigue", "TF_ClickSortieNow"],
+            pipeline["TF_DissolveHub"]!["next"]!.AsArray().Select(item => item!.GetValue<string>()));
+    }
+
+    [Fact]
+    public void 常驻疲劳刷花撤退应转入刷花主枢纽并只在刷花选项启用()
+    {
+        var pipelinePath = FindPipelinePath();
+        var repositoryRoot = Directory.GetParent(Path.GetDirectoryName(pipelinePath)!)!.Parent!.Parent!.Parent!.FullName;
+        var pipeline = JsonNode.Parse(File.ReadAllText(pipelinePath))!.AsObject();
+        var sortiePrepare = JsonNode.Parse(File.ReadAllText(Path.Combine(repositoryRoot, "assets", "resource", "base", "pipeline", "SortiePrepare.json")))!.AsObject();
+        var taskFlowerPath = Path.Combine(repositoryRoot, "assets", "resource", "base", "pipeline", "TaskFlowerBrush.json");
+        var taskFlower = JsonNode.Parse(File.ReadAllText(taskFlowerPath))!.AsObject();
+        var interfaceConfig = JsonNode.Parse(File.ReadAllText(Path.Combine(repositoryRoot, "assets", "interface.json")))!.AsObject();
+
+        Assert.Equal(
+            ["TF_FatigueBrushClickRetreat", "S_ClickRetreat", "S_DetectWhereAmI"],
+            pipeline["S_GuiFatigueLog"]!["next"]!.AsArray().Select(item => item!.GetValue<string>()));
+        Assert.Equal(
+            "file",
+            pipeline["S_FatigueDetect"]!["focus"]!["Node.Action.Succeeded"]!["display"]!.GetValue<string>());
+        Assert.False(sortiePrepare.ContainsKey("SP_FatigueBrushClickRetreat"));
+        Assert.False(sortiePrepare.ContainsKey("SP_FatigueBrushConfirmRetreat"));
+        Assert.False(taskFlower["TF_FatigueBrushClickRetreat"]!["enabled"]!.GetValue<bool>());
+        Assert.Equal(
+            ["TF_FatigueBrushConfirmRetreat", "TF_FatigueBrushClickRetreat"],
+            taskFlower["TF_FatigueBrushClickRetreat"]!["next"]!.AsArray().Select(item => item!.GetValue<string>()));
+        Assert.Equal(["[Anchor]Hub"], taskFlower["TF_FatigueBrushClickRetreat"]!["on_error"]!.AsArray().Select(item => item!.GetValue<string>()));
+        Assert.Equal(["TF_FatigueBrushConfirmRetreat", "TF_StartFlowerBrushLog"], taskFlower["TF_FatigueBrushConfirmRetreat"]!["next"]!.AsArray().Select(item => item!.GetValue<string>()));
+        Assert.False(pipeline.ContainsKey("S_FatigueBrushClickRetreat"));
+        Assert.False(pipeline.ContainsKey("S_FatigueBrushConfirmRetreat"));
+
+        var cases = interfaceConfig["option"]!["S_疲劳处理"]!["cases"]!.AsArray()
+            .Select(item => item!.AsObject())
+            .ToDictionary(item => item["name"]!.GetValue<string>());
+        Assert.True(cases["刷花"]["pipeline_override"]!["TF_FatigueBrushClickRetreat"]!["enabled"]!.GetValue<bool>());
+        Assert.Null(cases["无"]["pipeline_override"]);
+        Assert.Null(cases["停止"]["pipeline_override"]!["TF_FatigueBrushClickRetreat"]);
+
+        var startLog = taskFlower["TF_StartFlowerBrushLog"]!.AsObject();
+        Assert.Null(startLog["recognition"]);
+        Assert.Null(startLog["on_error"]);
+        Assert.Equal(["TF_Hub"], startLog["next"]!.AsArray().Select(item => item!.GetValue<string>()));
+        Assert.Equal(
+            "special:[出阵疲劳检测] 有刀剑疲劳低于阈值，开始刷花",
+            startLog["focus"]!["Node.Action.Succeeded"]!["content"]!.GetValue<string>());
+        Assert.Equal(["TF_StartFlowerBrushLog"], taskFlower["TF_VerifyMenuOpenedForEntry"]!["next"]!.AsArray().Select(item => item!.GetValue<string>()));
     }
 
     [Fact]
